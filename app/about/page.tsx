@@ -61,7 +61,7 @@ export default function AboutPage() {
           <FadeIn delay={150}>
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-card lg:aspect-[4/5]">
               <Image
-                src="/images/profile.jpg"
+                src="/images/Profile.jpg"
                 alt="Fatma Mourad"
                 fill
                 className="object-cover"
@@ -81,7 +81,7 @@ export default function AboutPage() {
           <FadeIn delay={100}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
               <Image
-                src="/images/At The Gym.jpg"
+                src="/images/At-The-Gym.jpg"
                 alt="At the gym"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
@@ -91,7 +91,7 @@ export default function AboutPage() {
           <FadeIn delay={200}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
               <Image
-                src="/images/van Gogh.jpg"
+                src="/images/van-Gogh.jpg"
                 alt="Beyond Van Gogh experience"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
@@ -101,7 +101,7 @@ export default function AboutPage() {
           <FadeIn delay={300}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
               <Image
-                src="/images/Co Space.jpg"
+                src="/images/Co-space.jpg"
                 alt="Creative workspace"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
