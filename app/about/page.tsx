@@ -91,7 +91,7 @@ export default function AboutPage() {
           <FadeIn delay={200}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
               <Image
-                src="/images/van-Gogh.jpg"
+                src="/images/Van-Gogh.jpg"
                 alt="Beyond Van Gogh experience"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
