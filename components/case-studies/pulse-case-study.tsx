@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
+import Image from "next/image"
+import { FadeIn } from "@/components/fade-in"
 
 const FEATURES = [
   {
@@ -217,23 +219,12 @@ function AnimatedBar({ fill, color }: { fill: number; color: string }) {
   const inView = useInView(ref)
 
   return (
-    <div
-      ref={ref}
-      style={{
-        height: 3,
-        background: "#222",
-        borderRadius: 2,
-        marginTop: 12,
-        overflow: "hidden",
-      }}
-    >
+    <div className="h-1 bg-secondary rounded-sm mt-3 overflow-hidden">
       <div
+        className="h-full rounded-sm transition-all duration-1000 ease-out"
         style={{
-          height: "100%",
           width: inView ? `${fill}%` : "0%",
-          background: color,
-          borderRadius: 2,
-          transition: "width 1.2s cubic-bezier(0.4,0,0.2,1) 0.2s",
+          backgroundColor: color,
         }}
       />
     </div>
@@ -259,57 +250,26 @@ function PaceBar({
   const inView = useInView(ref)
 
   return (
-    <div ref={ref} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <span
-        style={{
-          fontFamily: "'DM Mono', monospace",
-          fontSize: 11,
-          color,
-          width: 90,
-          flexShrink: 0,
-        }}
-      >
+    <div ref={ref} className="flex flex-col gap-3 md:flex-row md:items-center">
+      <span className="font-mono text-sm md:w-[90px] w-full break-words" style={{ color, flexShrink: 0 }}>
         {label}
       </span>
-      <div
-        style={{
-          flex: 1,
-          height: 4,
-          background: "#1e1e1e",
-          borderRadius: 2,
-          position: "relative",
-        }}
-      >
+      <div className="flex-1 min-w-0 h-1 bg-secondary rounded-sm relative">
         <div
+          className="h-full rounded-sm transition-all duration-1000 ease-out"
           style={{
-            height: "100%",
             width: inView ? `${fill}%` : "0%",
-            background: color,
-            borderRadius: 2,
-            transition: "width 1.1s cubic-bezier(0.4,0,0.2,1) 0.3s",
+            backgroundColor: color,
           }}
         />
-        <div
-          style={{
-            position: "absolute",
-            top: -5,
-            left: "50%",
-            width: 1.5,
-            height: 14,
-            background: "rgba(255,255,255,0.25)",
-          }}
-        />
+        <div className="absolute top-0 left-1/2 w-px h-4 bg-foreground/25 -translate-x-px -translate-y-1" />
       </div>
       <span
+        className="font-mono text-xs px-2 py-1 rounded-full border whitespace-nowrap"
         style={{
-          fontFamily: "'DM Mono', monospace",
-          fontSize: 9,
-          padding: "3px 8px",
-          borderRadius: 100,
-          background: tagBg,
+          backgroundColor: tagBg,
           color,
-          border: `0.5px solid ${tagBorder}`,
-          whiteSpace: "nowrap",
+          borderColor: tagBorder,
         }}
       >
         {tag}
@@ -339,15 +299,15 @@ function BreathingOrb() {
   const circ = 2 * Math.PI * r
 
   return (
-    <div style={{ position: "relative", width: 160, height: 160 }}>
-      <svg viewBox="0 0 100 100" style={{ width: "100%", height: "100%" }}>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#222" strokeWidth={5} />
+    <div className="relative w-40 h-40">
+      <svg viewBox="0 0 100 100" className="w-full h-full">
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--border)" strokeWidth={5} />
         <circle
           cx="50"
           cy="50"
           r={r}
           fill="none"
-          stroke="rgba(255,255,255,0.12)"
+          stroke="var(--muted-foreground)"
           strokeWidth={2}
           strokeDasharray={`${circ * 0.5} ${circ * 0.5}`}
           strokeDashoffset={circ * 0.25}
@@ -375,9 +335,7 @@ function BreathingOrb() {
         <text
           x="50"
           y="47"
-          fontFamily="'DM Mono', monospace"
-          fontSize="10"
-          fill="#E8A020"
+          className="font-mono text-xs fill-primary text-center"
           textAnchor="middle"
           fontWeight="500"
         >
@@ -386,9 +344,7 @@ function BreathingOrb() {
         <text
           x="50"
           y="57"
-          fontFamily="'DM Mono', monospace"
-          fontSize="5.5"
-          fill="#666"
+          className="font-mono text-[5.5px] fill-muted-foreground text-center"
           textAnchor="middle"
         >
           Day 15/30
@@ -400,751 +356,195 @@ function BreathingOrb() {
 
 export function PulseCaseStudy() {
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700;800&display=swap');
-
-        .pl-root, .pl-root * { box-sizing: border-box; }
-        .pl-root * { margin: 0; padding: 0; }
-
-        .pl-root {
-          background: #080808;
-          color: #EFEFEF;
-          font-family: 'Syne', sans-serif;
-          min-height: 100vh;
-          padding-bottom: 100px;
-        }
-
-        .pl-hero {
-          padding: 72px 48px 64px;
-          border-bottom: 0.5px solid rgba(255,255,255,0.07);
-          position: relative;
-          overflow: hidden;
-        }
-
-        .pl-hero::before {
-          content: '';
-          position: absolute;
-          top: -100px; right: -100px;
-          width: 480px; height: 480px;
-          background: radial-gradient(circle, rgba(200,134,10,0.06) 0%, transparent 70%);
-          pointer-events: none;
-        }
-
-        .pl-eyebrow {
-          font-family: 'DM Mono', monospace;
-          font-size: 10px;
-          letter-spacing: 0.2em;
-          color: #C8860A;
-          text-transform: uppercase;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin-bottom: 24px;
-        }
-
-        .pl-eyebrow::before {
-          content: '';
-          display: block;
-          width: 24px; height: 1px;
-          background: #C8860A;
-        }
-
-        .pl-h1 {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: clamp(34px, 5.5vw, 58px);
-          font-weight: 400;
-          line-height: 1.08;
-          max-width: 700px;
-          margin-bottom: 28px;
-        }
-
-        .pl-h1 em { font-style: italic; color: #E8A020; }
-
-        .pl-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-bottom: 36px;
-        }
-
-        .pl-tag {
-          font-family: 'DM Mono', monospace;
-          font-size: 10px;
-          letter-spacing: 0.08em;
-          padding: 5px 13px;
-          border-radius: 100px;
-          border: 0.5px solid rgba(255,255,255,0.1);
-          color: #888;
-          background: #181818;
-        }
-
-        .pl-tag.accent {
-          border-color: rgba(200,134,10,0.35);
-          color: #C8860A;
-          background: rgba(200,134,10,0.06);
-        }
-
-        .pl-exec {
-          background: #111;
-          border: 0.5px solid rgba(200,134,10,0.2);
-          border-radius: 12px;
-          padding: 28px 32px;
-          max-width: 760px;
-        }
-
-        .pl-exec p {
-          font-size: 15px;
-          line-height: 1.82;
-          color: #ccc;
-        }
-
-        .pl-exec p + p { margin-top: 12px; }
-
-        .pl-body {
-          padding: 0 48px;
-          max-width: 960px;
-          margin: 0 auto;
-        }
-
-        .pl-section { padding-top: 64px; }
-
-        .pl-section-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #444;
-          margin-bottom: 8px;
-        }
-
-        .pl-h2 {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: 30px;
-          font-weight: 400;
-          line-height: 1.18;
-          margin-bottom: 20px;
-        }
-
-        .pl-h2 em { font-style: italic; color: #E8A020; }
-
-        .pl-prose {
-          font-size: 14px;
-          line-height: 1.85;
-          color: #999;
-        }
-
-        .pl-prose + .pl-prose { margin-top: 14px; }
-        .pl-prose strong { color: #EFEFEF; font-weight: 500; }
-
-        .pl-hr { width: 100%; height: 0.5px; background: rgba(255,255,255,0.07); margin-top: 64px; }
-
-        .fog-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-          margin-top: 28px;
-        }
-
-        .fog-card {
-          background: #111;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 10px;
-          padding: 20px;
-        }
-
-        .fog-card h3 { font-size: 13px; font-weight: 500; color: #EFEFEF; margin-bottom: 6px; }
-        .fog-card p { font-size: 12px; line-height: 1.65; color: #777; }
-
-        .orb-section {
-          display: grid;
-          grid-template-columns: 220px 1fr;
-          gap: 24px;
-          align-items: start;
-          margin-top: 28px;
-        }
-
-        .orb-card {
-          background: #111;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 12px;
-          padding: 28px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 16px;
-        }
-
-        .orb-state-list {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          width: 100%;
-        }
-
-        .orb-state-item {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 11px;
-          color: #888;
-        }
-
-        .orb-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-        .orb-insights { display: flex; flex-direction: column; gap: 10px; }
-
-        .orb-insight {
-          background: #111;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 10px;
-          padding: 16px 18px;
-        }
-
-        .orb-insight .oi-tag {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          margin-bottom: 7px;
-        }
-
-        .orb-insight p { font-size: 12px; line-height: 1.65; color: #888; }
-
-        .feature-block {
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 12px;
-          overflow: hidden;
-          margin-top: 16px;
-        }
-
-        .feature-header {
-          padding: 18px 24px;
-          background: #181818;
-          border-bottom: 0.5px solid rgba(255,255,255,0.07);
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .feature-num {
-          font-family: 'DM Mono', monospace;
-          font-size: 10px;
-          color: #E8A020;
-          background: rgba(200,134,10,0.08);
-          border: 0.5px solid rgba(200,134,10,0.25);
-          border-radius: 5px;
-          padding: 3px 8px;
-        }
-
-        .feature-header h3 { font-size: 13px; font-weight: 500; color: #EFEFEF; }
-
-        .feature-body { padding: 22px 24px; background: #111; }
-
-        .insight-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-          margin-top: 16px;
-        }
-
-        .insight-card {
-          background: #1a1a1a;
-          border-radius: 8px;
-          padding: 14px 16px;
-          border-left: 2px solid #C8860A;
-        }
-
-        .insight-card .itag {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          margin-bottom: 6px;
-        }
-
-        .insight-card p { font-size: 12px; line-height: 1.6; color: #777; }
-
-        .pace-demo {
-          background: #181818;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 8px;
-          padding: 16px;
-          margin-top: 16px;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-
-        .pace-demo-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: #444;
-        }
-
-        .needs-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-          margin-top: 16px;
-        }
-
-        .needs-card {
-          border-radius: 8px;
-          padding: 14px;
-        }
-
-        .needs-card .nc-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          margin-bottom: 6px;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-          margin-top: 28px;
-        }
-
-        .metric-card {
-          background: #111;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 10px;
-          padding: 18px;
-        }
-
-        .mc-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: #444;
-          margin-bottom: 8px;
-        }
-
-        .mc-kpi { font-size: 13px; font-weight: 500; color: #EFEFEF; margin-bottom: 5px; }
-        .mc-desc { font-size: 11px; line-height: 1.6; color: #777; }
-
-        .signal-row {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          margin-top: 24px;
-        }
-
-        .signal-pill {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 8px 14px;
-          border-radius: 8px;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          background: #181818;
-        }
-
-        .signal-pill .sp-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          color: #777;
-          letter-spacing: 0.1em;
-        }
-
-        .signal-pill .sp-meaning { font-size: 11px; color: #EFEFEF; }
-
-        .conclusion {
-          margin-top: 56px;
-          padding: 40px;
-          background: #111;
-          border: 0.5px solid rgba(200,134,10,0.18);
-          border-radius: 12px;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .conclusion::after {
-          content: '"';
-          position: absolute;
-          bottom: -20px; right: 24px;
-          font-family: 'DM Serif Display', serif;
-          font-size: 160px;
-          color: rgba(200,134,10,0.04);
-          line-height: 1;
-          pointer-events: none;
-        }
-
-        .conclusion p {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: 20px;
-          font-style: italic;
-          line-height: 1.65;
-          color: #EFEFEF;
-          max-width: 700px;
-        }
-
-        .conclusion p em { font-style: normal; color: #E8A020; }
-        .conclusion-sub { margin-top: 16px; font-size: 13px; color: #777; line-height: 1.78; max-width: 640px; }
-
-        @media (max-width: 700px) {
-          .pl-hero { padding: 40px 20px; }
-          .pl-body { padding: 0 20px; }
-          .fog-grid, .metrics-grid { grid-template-columns: 1fr; }
-          .orb-section { grid-template-columns: 1fr; }
-          .insight-row, .needs-grid { grid-template-columns: 1fr; }
-        }
-      `}</style>
-
-      <div className="pl-root">
-        <div className="pl-hero">
-          <div className="pl-eyebrow">Portfolio Case Study</div>
-          <h1 className="pl-h1">
-            Contextual Spending Insights:
-            <br />
-            <em>The Pulse</em>
-          </h1>
-          <div className="pl-tags">
-            <span className="pl-tag">Personal Finance · Mobile</span>
-            <span className="pl-tag">UX / Product Design</span>
-            <span className="pl-tag accent">Pace Tracking · Predictive PFM</span>
-            <span className="pl-tag">Behavioral Intervention</span>
-            <span className="pl-tag">Dark Mode · Swiss Type</span>
-          </div>
-          <div className="pl-exec">
-            <p>
-              Most personal finance apps are autopsies. They tell you how you spent your money after the
-              damage is done — a pie chart of regret. The Pulse reframes the question: not &quot;what did I
-              spend?&quot; but &quot;where am I <strong>going</strong>, and will I get there safely?&quot;
-            </p>
-            <p>
-              By replacing static chart-reading with ambient, motion-driven pace signals, The Pulse shifts the
-              user&apos;s relationship with money from reactive accounting to{" "}
-              <strong>predictive behavioral intervention</strong> — catching spending trajectories before they
-              become overdrafts.
-            </p>
-          </div>
-        </div>
-
-        <div className="pl-body">
-          <AnimatedSection>
-            <div className="pl-section">
-              <div className="pl-section-label">01 — The Problem</div>
-              <h2 className="pl-h2">
-                The Era of <em>Financial Fog</em>
-              </h2>
-              <p className="pl-prose">
-                Conventional PFM design is built around a fundamental misunderstanding of when insight is
-                useful. A pie chart that shows you spent 73% of your dining budget on Day 15 is informative —
-                but not actionable. The behavioral window has closed.
-              </p>
-              <p className="pl-prose">
-                The deeper problem is compounding micro-habits. A $12 lunch, a $9 coffee, a $42 dinner —
-                individually, none trigger alarm. Aggregated over 15 days at 2.1× usual pace, they constitute a{" "}
-                <strong>structural budget failure</strong> that static charts cannot surface until it&apos;s too
-                late. This is Financial Fog: the gap between daily lived experience and the month-end reality
-                users never see coming.
-              </p>
-              <div className="fog-grid">
-                {[
-                  {
-                    title: "Retrospective-only data",
-                    text: "Charts display the past. By the time a category turns red, the purchases are irreversible and the month is compromised.",
-                  },
-                  {
-                    title: "Velocity is invisible",
-                    text: "A balance figure carries no directional signal. $340 spent is meaningless without knowing if that's fast, slow, or on pace for the date.",
-                  },
-                  {
-                    title: "Cognitive overload",
-                    text: "Reading multiple charts, cross-referencing dates, and computing remaining budgets demands deliberate effort — which most users avoid.",
-                  },
-                ].map((c) => (
-                  <div className="fog-card" key={c.title}>
-                    <h3>{c.title}</h3>
-                    <p>{c.text}</p>
-                  </div>
-                ))}
-              </div>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Hero Section */}
+      <section className="relative px-6 py-24 md:px-12 lg:px-20">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -translate-y-24 translate-x-24" />
+        
+        <FadeIn>
+          <div className="max-w-4xl">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-6 h-px bg-primary" />
+              <span className="font-mono text-xs tracking-widest text-primary uppercase">
+                Case Study
+              </span>
             </div>
-          </AnimatedSection>
 
-          <div className="pl-hr" />
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight mb-8">
+              Contextual Spending Insights: <em className="text-primary italic">The Pulse</em>
+            </h1>
 
-          <AnimatedSection delay={100}>
-            <div className="pl-section">
-              <div className="pl-section-label">02 — The Design Concept</div>
-              <h2 className="pl-h2">
-                The Breathing <em>Orb</em>
-              </h2>
-              <p className="pl-prose">
-                The central design decision was to encode budget health as a <strong>living, ambient signal</strong>{" "}
-                rather than a static readout. The Breathing Orb — a pulsing circle at the heart of the dashboard
-                — communicates financial state through the language the brain processes before conscious thought:
-                motion tempo and color.
+            <div className="flex flex-wrap gap-2 mb-12">
+              <span className="px-3 py-1 text-xs font-mono tracking-wide border border-border bg-card text-muted-foreground rounded-full">
+                UX Design
+              </span>
+              <span className="px-3 py-1 text-xs font-mono tracking-wide border border-primary/30 bg-primary/5 text-primary rounded-full">
+                Fintech
+              </span>
+              <span className="px-3 py-1 text-xs font-mono tracking-wide border border-border bg-card text-muted-foreground rounded-full">
+                Product Strategy
+              </span>
+            </div>
+
+            <div className="max-w-2xl">
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                Traditional budgeting apps show you what you've spent. The Pulse shows you what you're about to spend — 
+                transforming reactive financial management into predictive control.
               </p>
-              <p className="pl-prose">
-                This is <strong>cognitive offloading</strong> in its most literal form. The user should not need
-                to read a number to understand their financial status. At a glance — at arm&apos;s length,
-                mid-scroll — the orb&apos;s pulse rate and hue communicate the answer.
+              <p className="text-muted-foreground leading-relaxed">
+                A design system that turns spending pace into behavioral signals, helping users stay within budget 
+                through contextual awareness rather than restrictive rules.
               </p>
+            </div>
+          </div>
+        </FadeIn>
+      </section>
 
-              <div className="orb-section">
-                <div className="orb-card">
-                  <BreathingOrb />
-                  <div className="orb-state-list">
-                    {[
-                      { color: "#22c55e", label: "Safe — breathing slowly" },
-                      { color: "#f59e0b", label: "Attention — medium pulse" },
-                      { color: "#ef4444", label: "Urgent — rapid pulse" },
-                      { color: "#60a5fa", label: "Needs — stable, calm" },
-                    ].map((s) => (
-                      <div className="orb-state-item" key={s.label}>
-                        <div className="orb-dot" style={{ background: s.color }} />
-                        <span>{s.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="orb-insights">
-                  {[
-                    {
-                      tag: "Motion as message",
-                      tagColor: "#E8A020",
-                      text: "Pulse tempo encodes urgency without numbers. A faster rhythm triggers a felt sense of something requiring attention — the same mechanism that makes a blinking notification impossible to ignore.",
-                    },
-                    {
-                      tag: "Color semantics",
-                      tagColor: "#60a5fa",
-                      text: "The four-color signal system maps to universal emotional registers: green (calm), amber (alert), red (danger), blue (stable predictability). No legend required — the color associations are pre-linguistic.",
-                    },
-                    {
-                      tag: "Month Arc",
-                      tagColor: "#22c55e",
-                      text: "A thin outer ring fills with the month's elapsed time. When the spending fill overtakes the time arc, the tick flashes briefly — a silent mid-month reckoning requiring zero conscious computation.",
-                    },
-                  ].map((ins) => (
-                    <div className="orb-insight" key={ins.tag}>
-                      <div className="oi-tag" style={{ color: ins.tagColor }}>
-                        {ins.tag}
-                      </div>
-                      <p>{ins.text}</p>
+      {/* Features Section */}
+      <section className="px-6 py-24 md:px-12 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-16">
+              Core Design Principles
+            </h2>
+          </FadeIn>
+
+          <div className="space-y-24">
+            {FEATURES.map((feature, index) => (
+              <FadeIn key={feature.num} delay={index * 100}>
+                <div className={`grid gap-12 lg:gap-16 ${feature.num === "02" ? "lg:grid-cols-1" : "lg:grid-cols-2"}`}>
+                  <div>
+                    <div className="flex items-center gap-4 mb-6">
+                      <span className="font-mono text-sm text-primary">{feature.num}</span>
+                      <h3 className="text-xl md:text-2xl font-semibold tracking-tight">
+                        {feature.title}
+                      </h3>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </AnimatedSection>
+                    
+                    <div className="space-y-4 text-muted-foreground leading-relaxed">
+                      {feature.body.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
+                    </div>
 
-          <div className="pl-hr" />
-
-          <AnimatedSection delay={100}>
-            <div className="pl-section">
-              <div className="pl-section-label">03 — Key Feature Deep-Dives</div>
-              <h2 className="pl-h2">
-                Four Systems That <em>Change Behavior</em>
-              </h2>
-              {FEATURES.map((f, fi) => (
-                <div className="feature-block" key={f.num}>
-                  <div className="feature-header">
-                    <span className="feature-num">{f.num}</span>
-                    <h3>{f.title}</h3>
-                  </div>
-                  <div className="feature-body">
-                    {f.body.map((p, i) => (
-                      <p className="pl-prose" key={`${f.num}-${i}`} style={i > 0 ? { marginTop: 12 } : {}}>
-                        {p}
-                      </p>
-                    ))}
-
-                    {fi === 0 && (
-                      <div className="pace-demo">
-                        <div className="pace-demo-label">Pace vs. Time — Day 15 of 30</div>
-                        {PACE_BARS.map((pb) => (
-                          <PaceBar key={pb.label} {...pb} />
-                        ))}
-                      </div>
-                    )}
-
-                    {fi === 1 && (
-                      <div className="needs-grid">
-                        <div
-                          className="needs-card"
-                          style={{
-                            background: "rgba(96,165,250,0.05)",
-                            border: "0.5px solid rgba(96,165,250,0.2)",
-                          }}
-                        >
-                          <div className="nc-label" style={{ color: "#60a5fa" }}>
-                            Needs (Fixed)
+                    <div className="mt-8 space-y-4">
+                      {feature.insights.map((insight, i) => (
+                        <div key={i} className="border-l-2 pl-4" style={{ borderColor: insight.color + '40' }}>
+                          <div className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: insight.color }}>
+                            {insight.tag}
                           </div>
-                          <div
-                            style={{
-                              height: 3,
-                              background: "#1a2233",
-                              borderRadius: 2,
-                              margin: "8px 0",
-                              position: "relative",
-                            }}
-                          >
-                            <div style={{ width: "80%", height: "100%", background: "#60a5fa", borderRadius: 2 }} />
-                            <div
-                              style={{
-                                position: "absolute",
-                                top: -4,
-                                left: "50%",
-                                width: 1.5,
-                                height: 11,
-                                background: "rgba(255,255,255,0.2)",
-                              }}
-                            />
-                          </div>
-                          <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "#777" }}>
-                            $1,120 / $1,400
-                          </div>
-                          <div style={{ fontSize: 10, fontWeight: 500, color: "#60a5fa", marginTop: 4 }}>On Pace</div>
-                        </div>
-
-                        <div
-                          className="needs-card"
-                          style={{
-                            background: "rgba(239,68,68,0.05)",
-                            border: "0.5px solid rgba(239,68,68,0.2)",
-                          }}
-                        >
-                          <div className="nc-label" style={{ color: "#ef4444" }}>
-                            Wants (Flex)
-                          </div>
-                          <div
-                            style={{
-                              height: 3,
-                              background: "#231616",
-                              borderRadius: 2,
-                              margin: "8px 0",
-                              position: "relative",
-                            }}
-                          >
-                            <div style={{ width: "100%", height: "100%", background: "#ef4444", borderRadius: 2 }} />
-                            <div
-                              style={{
-                                position: "absolute",
-                                top: -4,
-                                left: "50%",
-                                width: 1.5,
-                                height: 11,
-                                background: "rgba(255,255,255,0.2)",
-                              }}
-                            />
-                          </div>
-                          <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "#777" }}>
-                            $1,020 / $800
-                          </div>
-                          <div style={{ fontSize: 10, fontWeight: 500, color: "#ef4444", marginTop: 4 }}>127.5% of budget</div>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="insight-row">
-                      {f.insights.map((ins) => (
-                        <div className="insight-card" key={ins.tag} style={{ borderLeftColor: ins.color }}>
-                          <div className="itag" style={{ color: ins.color }}>
-                            {ins.tag}
-                          </div>
-                          <p>{ins.text}</p>
+                          <p className="text-sm text-muted-foreground">{insight.text}</p>
                         </div>
                       ))}
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </AnimatedSection>
 
-          <div className="pl-hr" />
-
-          <AnimatedSection delay={100}>
-            <div className="pl-section">
-              <div className="pl-section-label">04 — Success Metrics</div>
-              <h2 className="pl-h2">
-                Measuring <em>Behavioral Change</em>
-              </h2>
-              <p className="pl-prose">
-                The Pulse is not measured by engagement. A budgeting tool that users check obsessively has
-                failed. Success is measured by how effectively the design intervenes on spending trajectories —
-                and then becomes unnecessary.
-              </p>
-              <div className="metrics-grid">
-                {METRICS.map((m) => (
-                  <div className="metric-card" key={m.kpi}>
-                    <div className="mc-label">{m.label}</div>
-                    <div className="mc-kpi">{m.kpi}</div>
-                    <div className="mc-desc">{m.desc}</div>
-                    <AnimatedBar fill={m.fill} color={m.color} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <div className="pl-hr" />
-
-          <AnimatedSection delay={100}>
-            <div className="pl-section">
-              <div className="pl-section-label">05 — Reflection</div>
-              <h2 className="pl-h2">
-                Motion, Color, and the <em>New Financial Intuition</em>
-              </h2>
-              <p className="pl-prose">
-                The most significant design claim in The Pulse is that financial awareness can be made{" "}
-                <strong>pre-conscious</strong>. Not faster — pre-conscious. The orb&apos;s breathing tempo is
-                processed by the same perceptual system that reads a friend&apos;s body language. It requires no
-                deliberate attention. It simply lands.
-              </p>
-              <p className="pl-prose" style={{ marginTop: 14 }}>
-                The color signal grammar — green, amber, red, blue — works because it does not require learning.
-                It leverages pre-existing associations so deeply embedded they function as biological shortcuts.
-                Assigning blue exclusively to Needs is a deliberate act of <strong>semantic hygiene</strong>: blue
-                means &quot;stable, structural, predictable&quot; — and those associations must never be contaminated by urgency use-cases.
-              </p>
-              <p className="pl-prose" style={{ marginTop: 14 }}>
-                The result is an interface that aspires to something unusual in fintech: a product that changes
-                the user&apos;s relationship with money without requiring them to think harder about it.{" "}
-                <strong>
-                  Financial literacy delivered not as education, but as intuition cultivated through daily use.
-                </strong>
-              </p>
-              <div className="signal-row">
-                {COLOR_SIGNALS.map((s) => (
-                  <div className="signal-pill" key={s.label}>
-                    <div className="orb-dot" style={{ background: s.color }} />
-                    <div>
-                      <div className="sp-label">{s.label}</div>
-                      <div className="sp-meaning">{s.meaning}</div>
+                  {feature.num !== "02" ? (
+                    <div className="flex items-center justify-center">
+                      {feature.num === "04" ? (
+                        <div className="space-y-8">
+                          <BreathingOrb />
+                          <div className="text-center">
+                            <p className="text-sm text-muted-foreground mb-4">The Breathing Orb</p>
+                            <div className="space-y-2">
+                              {COLOR_SIGNALS.map((signal) => (
+                                <div key={signal.label} className="flex items-center gap-3">
+                                  <div 
+                                    className="w-3 h-3 rounded-full"
+                                    style={{ backgroundColor: signal.color }}
+                                  />
+                                  <span className="font-mono text-xs text-muted-foreground">{signal.label}</span>
+                                  <span className="text-xs text-muted-foreground">{signal.meaning}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="relative w-full max-w-xl aspect-square bg-card rounded-lg overflow-hidden">
+                          <Image
+                            src={`/images/${getImageForFeature(feature.num)}`}
+                            alt={feature.title}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={150}>
-            <div className="conclusion">
-              <p>
-                The goal was never to make a better budget tracker. It was to make a product that makes the user a{" "}
-                <em>better financial decision-maker</em> — without them noticing the intervention.
-              </p>
-              <p className="conclusion-sub">
-                When design works at the level of intuition rather than instruction, compliance disappears and
-                behavior changes. That is the aspiration of The Pulse — and the standard against which every
-                micro-interaction in this system was evaluated.
-              </p>
-            </div>
-          </AnimatedSection>
+                  ) : null}
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
-      </div>
-    </>
+      </section>
+
+      {/* Pace Visualization Section */}
+      <section className="px-6 py-24 md:px-12 lg:px-20 bg-card/50">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-8">
+              Pace Visualization
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-12">
+              Each category shows current spending pace against the baseline, with visual markers 
+              indicating where spending should be at today's date.
+            </p>
+          </FadeIn>
+
+          <div className="space-y-6">
+            {PACE_BARS.map((bar, index) => (
+              <FadeIn key={bar.label} delay={index * 100}>
+                <PaceBar {...bar} />
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Metrics Section */}
+      <section className="px-6 py-24 md:px-12 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-16">
+              Impact Metrics
+            </h2>
+          </FadeIn>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {METRICS.map((metric, index) => (
+              <FadeIn key={metric.label} delay={index * 50}>
+                <div className="bg-card border border-border rounded-lg p-6">
+                  <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest mb-2">
+                    <span
+                      className="block h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: metric.color }}
+                    />
+                    <span style={{ color: metric.color }}>{metric.label}</span>
+                  </div>
+                  <div className="font-mono text-lg font-medium text-foreground mb-1">
+                    {metric.kpi}
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                    {metric.desc}
+                  </p>
+                  <AnimatedBar fill={metric.fill} color={metric.color} />
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
 
+// Helper function to get image for each feature
+function getImageForFeature(num: string): string {
+  const imageMap: Record<string, string> = {
+    "01": "Contextual Spending Insights.png",
+    "02": "Design System.png",
+    "03": "orb-spending.gif",
+  }
+  return imageMap[num] || "Contextual Spending Insights.png"
+}

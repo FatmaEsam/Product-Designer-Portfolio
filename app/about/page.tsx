@@ -21,7 +21,7 @@ export default function AboutPage() {
                 <p>
                   I&apos;m Fatma Mourad, a Product Designer with a deep fascination for the 
                   intersection of finance and technology. After graduating with a degree 
-                  in design, I spent two years immersed in the world of trading — first 
+                  in Science, I spent two years immersed in the world of trading — first 
                   forex, then crypto — not as a designer, but as a participant trying to 
                   make sense of increasingly complex financial instruments.
                 </p>
@@ -40,9 +40,9 @@ export default function AboutPage() {
                 </p>
                 <p>
                   When I&apos;m not pushing pixels, you&apos;ll find me at the gym (my version of 
-                  meditation), lost in music production, or hunting down the next immersive 
-                  art experience. The Beyond Van Gogh exhibition last year? Absolutely 
-                  transcendent — a reminder that good design moves people emotionally, 
+                  meditation), lost in music , or hunting down the next immersive 
+                  art experience. The Beyond Van Gogh exhibition this year? Absolutely 
+                  transcendent , a reminder that good design moves people emotionally, 
                   not just functionally.
                 </p>
               </div>

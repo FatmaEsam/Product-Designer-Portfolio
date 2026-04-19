@@ -33,8 +33,8 @@ export default function Home() {
         <FadeIn delay={100}>
           <ProjectCard
             title="KYC Onboarding"
-            date="Mar 2026"
-            imageSrc="/images/kyc-onboarding.png"
+            date="Feb 2026"
+            imageSrc="/images/verification hub.png"
             href="/case-study/kyc-onboarding"
           />
         </FadeIn>

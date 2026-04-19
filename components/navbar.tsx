@@ -36,9 +36,8 @@ export function Navbar() {
           About
         </Link>
         <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/Fatma Mourad - Product Designer.pdf"
+          download="Fatma Mourad - Product Designer.pdf"
           className="text-sm text-muted-foreground transition-opacity hover:opacity-60"
           data-cursor-text="Download PDF"
         >

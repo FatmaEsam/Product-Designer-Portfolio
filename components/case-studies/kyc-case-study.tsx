@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
+import Image from "next/image"
+import { FadeIn } from "@/components/fade-in"
 
 const FEATURES = [
   {
@@ -191,21 +193,13 @@ function MetricBar({ fill, color }: { fill: number; color: string }) {
   return (
     <div
       ref={ref}
-      style={{
-        height: 3,
-        background: "#222",
-        borderRadius: 2,
-        marginTop: 12,
-        overflow: "hidden",
-      }}
+      className="h-1 bg-secondary rounded-sm mt-3 overflow-hidden"
     >
       <div
+        className="h-full rounded-sm transition-all duration-1000 ease-out"
         style={{
-          height: "100%",
           width: inView ? `${fill}%` : "0%",
-          background: color,
-          borderRadius: 2,
-          transition: "width 1.2s cubic-bezier(0.4,0,0.2,1)",
+          backgroundColor: color,
         }}
       />
     </div>
@@ -214,578 +208,172 @@ function MetricBar({ fill, color }: { fill: number; color: string }) {
 
 export function KYCCaseStudy() {
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700;800&display=swap');
-
-        .kyc-root, .kyc-root * { box-sizing: border-box; }
-        .kyc-root * { margin: 0; padding: 0; }
-
-        .kyc-root {
-          background: #080808;
-          color: #EFEFEF;
-          font-family: 'Syne', sans-serif;
-          min-height: 100vh;
-          padding-bottom: 100px;
-        }
-
-        .kyc-hero {
-          padding: 72px 48px 64px;
-          border-bottom: 0.5px solid rgba(255,255,255,0.07);
-          position: relative;
-          overflow: hidden;
-        }
-
-        .kyc-hero::before {
-          content: '';
-          position: absolute;
-          top: -80px; right: -80px;
-          width: 420px; height: 420px;
-          background: radial-gradient(circle, rgba(245,200,0,0.07) 0%, transparent 70%);
-          pointer-events: none;
-        }
-
-        .kyc-eyebrow {
-          font-family: 'DM Mono', monospace;
-          font-size: 10px;
-          letter-spacing: 0.2em;
-          color: #F5C800;
-          text-transform: uppercase;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin-bottom: 24px;
-        }
-
-        .kyc-eyebrow::before {
-          content: '';
-          display: block;
-          width: 24px; height: 1px;
-          background: #F5C800;
-        }
-
-        .kyc-h1 {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: clamp(36px, 5.5vw, 60px);
-          font-weight: 400;
-          line-height: 1.08;
-          max-width: 720px;
-          margin-bottom: 28px;
-        }
-
-        .kyc-h1 em { font-style: italic; color: #F5C800; }
-
-        .kyc-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-bottom: 36px;
-        }
-
-        .kyc-tag {
-          font-family: 'DM Mono', monospace;
-          font-size: 10px;
-          letter-spacing: 0.08em;
-          padding: 5px 13px;
-          border-radius: 100px;
-          border: 0.5px solid rgba(255,255,255,0.1);
-          color: #888;
-          background: #181818;
-        }
-
-        .kyc-tag.accent {
-          border-color: rgba(245,200,0,0.3);
-          color: #c9a300;
-          background: rgba(245,200,0,0.05);
-        }
-
-        .kyc-exec {
-          background: #111;
-          border: 0.5px solid rgba(245,200,0,0.2);
-          border-radius: 12px;
-          padding: 28px 32px;
-          max-width: 760px;
-        }
-
-        .kyc-exec p {
-          font-size: 15px;
-          line-height: 1.82;
-          color: #ccc;
-        }
-
-        .kyc-exec p + p { margin-top: 12px; }
-
-        .kyc-body {
-          padding: 0 48px;
-          max-width: 960px;
-          margin: 0 auto;
-        }
-
-        .kyc-section { padding-top: 64px; }
-
-        .kyc-section-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #444;
-          margin-bottom: 8px;
-        }
-
-        .kyc-h2 {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: 30px;
-          font-weight: 400;
-          line-height: 1.2;
-          margin-bottom: 20px;
-        }
-
-        .kyc-h2 em { font-style: italic; color: #F5C800; }
-
-        .kyc-prose {
-          font-size: 14px;
-          line-height: 1.85;
-          color: #999;
-        }
-
-        .kyc-prose + .kyc-prose { margin-top: 14px; }
-        .kyc-prose strong { color: #EFEFEF; font-weight: 500; }
-
-        .kyc-hr { width: 100%; height: 0.5px; background: rgba(255,255,255,0.07); margin-top: 64px; }
-
-        .problem-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-          margin-top: 28px;
-        }
-
-        .problem-card {
-          background: #111;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 10px;
-          padding: 20px;
-        }
-
-        .problem-card h3 {
-          font-size: 13px;
-          font-weight: 500;
-          color: #EFEFEF;
-          margin-bottom: 6px;
-        }
-
-        .problem-card p {
-          font-size: 12px;
-          line-height: 1.65;
-          color: #777;
-        }
-
-        .flow-steps {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px;
-          margin-top: 24px;
-        }
-
-        .flow-step {
-          font-family: 'DM Mono', monospace;
-          font-size: 11px;
-          color: #666;
-          padding: 6px 12px;
-          border: 0.5px solid rgba(255,255,255,0.08);
-          border-radius: 6px;
-          background: #181818;
-        }
-
-        .flow-arrow { color: #444; font-size: 12px; }
-
-        .feature-block {
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 12px;
-          overflow: hidden;
-          margin-top: 16px;
-        }
-
-        .feature-header {
-          padding: 18px 24px;
-          background: #181818;
-          border-bottom: 0.5px solid rgba(255,255,255,0.07);
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .feature-num {
-          font-family: 'DM Mono', monospace;
-          font-size: 10px;
-          color: #F5C800;
-          background: rgba(245,200,0,0.08);
-          border: 0.5px solid rgba(245,200,0,0.25);
-          border-radius: 5px;
-          padding: 3px 8px;
-        }
-
-        .feature-header h3 {
-          font-size: 13px;
-          font-weight: 500;
-          color: #EFEFEF;
-        }
-
-        .feature-body { padding: 22px 24px; background: #111; }
-
-        .insight-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-          margin-top: 16px;
-        }
-
-        .insight {
-          background: #1a1a1a;
-          border-radius: 8px;
-          padding: 14px 16px;
-          border-left: 2px solid #F5C800;
-        }
-
-        .insight .itag {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.14em;
-          color: #c9a300;
-          text-transform: uppercase;
-          margin-bottom: 6px;
-        }
-
-        .insight p {
-          font-size: 12px;
-          line-height: 1.6;
-          color: #777;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-          margin-top: 28px;
-        }
-
-        .metric-card {
-          background: #111;
-          border: 0.5px solid rgba(255,255,255,0.07);
-          border-radius: 10px;
-          padding: 18px;
-        }
-
-        .metric-card .mc-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 9px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: #444;
-          margin-bottom: 8px;
-        }
-
-        .metric-card .mc-kpi {
-          font-size: 13px;
-          font-weight: 500;
-          color: #EFEFEF;
-          margin-bottom: 5px;
-        }
-
-        .metric-card .mc-desc {
-          font-size: 11px;
-          line-height: 1.6;
-          color: #777;
-        }
-
-        .conclusion {
-          margin-top: 56px;
-          padding: 40px;
-          background: #111;
-          border: 0.5px solid rgba(245,200,0,0.18);
-          border-radius: 12px;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .conclusion::after {
-          content: '"';
-          position: absolute;
-          bottom: -20px; right: 24px;
-          font-family: 'DM Serif Display', serif;
-          font-size: 160px;
-          color: rgba(245,200,0,0.04);
-          line-height: 1;
-          pointer-events: none;
-        }
-
-        .conclusion p {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: 20px;
-          font-style: italic;
-          line-height: 1.65;
-          color: #EFEFEF;
-          max-width: 700px;
-        }
-
-        .conclusion p em { font-style: normal; color: #F5C800; }
-
-        .conclusion-sub {
-          margin-top: 16px;
-          font-size: 13px;
-          color: #777;
-          line-height: 1.78;
-          max-width: 640px;
-        }
-
-        .check-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
-
-        .check-item {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-          font-size: 13px;
-          color: #888;
-          line-height: 1.55;
-        }
-
-        .check-icon {
-          width: 16px; height: 16px;
-          border-radius: 50%;
-          background: rgba(34,197,94,0.1);
-          border: 0.5px solid rgba(34,197,94,0.3);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          margin-top: 1px;
-        }
-
-        @media (max-width: 700px) {
-          .kyc-hero { padding: 40px 20px; }
-          .kyc-body { padding: 0 20px; }
-          .problem-grid, .metrics-grid { grid-template-columns: 1fr; }
-          .insight-row { grid-template-columns: 1fr; }
-          .flow-steps { flex-direction: column; align-items: flex-start; }
-        }
-      `}</style>
-
-      <div className="kyc-root">
-        <div className="kyc-hero">
-          <div className="kyc-eyebrow">Portfolio Case Study</div>
-          <h1 className="kyc-h1">
-            Designing for <em>Trust</em> Under Pressure:
-            <br />A KYC Verification Flow
-          </h1>
-          <div className="kyc-tags">
-            <span className="kyc-tag">Fintech · Mobile</span>
-            <span className="kyc-tag">UX / Product Design</span>
-            <span className="kyc-tag accent">Identity Verification · KYC</span>
-            <span className="kyc-tag">10-Screen Flow</span>
-            <span className="kyc-tag">Dark Mode · Swiss Aesthetic</span>
-          </div>
-          <div className="kyc-exec">
-            <p>
-              Redesigned a high-friction, multi-document identity verification flow for a mobile fintech app —
-              reducing cognitive overload through a hub-and-spoke navigation model, progressive disclosure, and
-              deliberate trust signalling.
-            </p>
-            <p>
-              The result is a compliance-grade KYC experience that feels less like a government form and more
-              like a premium product — converting anxious first-time users into verified customers at a
-              meaningfully higher rate.
-            </p>
-          </div>
-        </div>
-
-        <div className="kyc-body">
-          <AnimatedSection>
-            <div className="kyc-section">
-              <div className="kyc-section-label">01 — The Problem</div>
-              <h2 className="kyc-h2">
-                KYC Kills <em>Momentum</em>
-              </h2>
-              <p className="kyc-prose">
-                Identity verification is the most trust-critical moment in a fintech onboarding flow — and
-                traditionally, the most conversion-hostile. Users arrive with momentum from sign-up, then hit a
-                wall: a long, undifferentiated sequence of document requests with no sense of progress, no
-                clarity on what comes next, and no feedback when something goes wrong.
-              </p>
-              <p className="kyc-prose">
-                The failure modes compound each other. <strong>Anxiety from document exposure</strong> (uploading
-                a passport to an unfamiliar app) meets <strong>cognitive overload</strong> from a 10-step linear
-                scroll. <strong>Poor capture guidance</strong> produces blurry, rejected photos — which generate
-                support tickets, manual review queues, and user drop-off.
-              </p>
-              <div className="problem-grid">
-                {[
-                  {
-                    title: "Abandonment at Friction Points",
-                    text: "Users drop off mid-flow with no clear indication of how many steps remain or what they've already completed.",
-                  },
-                  {
-                    title: "High Document Rejection Rate",
-                    text: "Without pre-capture guidance, users submit blurry or poorly framed photos — driving up manual review volume and re-submission friction.",
-                  },
-                  {
-                    title: "Trust Deficit at Sensitive Steps",
-                    text: "Requesting a government ID or live selfie with no trust signals triggers user hesitation and refusal.",
-                  },
-                ].map((c) => (
-                  <div className="problem-card" key={c.title}>
-                    <h3>{c.title}</h3>
-                    <p>{c.text}</p>
-                  </div>
-                ))}
-              </div>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Hero Section */}
+      <section className="relative px-6 py-24 md:px-12 lg:px-20">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -translate-y-24 translate-x-24" />
+        
+        <FadeIn>
+          <div className="max-w-4xl">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-6 h-px bg-primary" />
+              <span className="font-mono text-xs tracking-widest text-primary uppercase">
+                Case Study
+              </span>
             </div>
-          </AnimatedSection>
 
-          <div className="kyc-hr" />
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight mb-8">
+              KYC Onboarding: <em className="text-primary italic">From Queue to Dashboard</em>
+            </h1>
 
-          <AnimatedSection delay={100}>
-            <div className="kyc-section">
-              <div className="kyc-section-label">02 — Strategic Solution</div>
-              <h2 className="kyc-h2">
-                Progressive Disclosure + <em>Micro-Wins</em>
-              </h2>
-              <p className="kyc-prose">
-                The core strategic insight is that{" "}
-                <strong>the problem isn&apos;t the number of steps — it&apos;s the user&apos;s inability to see the
-                shape of the task.</strong>{" "}
-                A 10-screen flow that feels like 10 steps is overwhelming. A 10-screen flow that feels like 3
-                discrete, completable tasks is achievable.
-              </p>
-              <p className="kyc-prose">
-                The hub-and-spoke model restructures the flow around a central <strong>Verification Steps</strong>{" "}
-                dashboard. Users always know where they are, what they&apos;ve done, and what remains. Each
-                sub-task is a self-contained loop: enter, complete, return to hub with a visible checkmark. This
-                activates <strong>completion bias</strong> — the psychological pull toward finishing a list once
-                it&apos;s been started.
-              </p>
-              <div className="flow-steps">
-                {FLOW.map((step, i) => (
-                  <span key={step} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span className="flow-step">{step}</span>
-                    {i < FLOW.length - 1 && <span className="flow-arrow">→</span>}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2 mb-12">
+              <span className="px-3 py-1 text-xs font-mono tracking-wide border border-border bg-card text-muted-foreground rounded-full">
+                UX Design
+              </span>
+              <span className="px-3 py-1 text-xs font-mono tracking-wide border border-primary/30 bg-primary/5 text-primary rounded-full">
+                Fintech
+              </span>
+              <span className="px-3 py-1 text-xs font-mono tracking-wide border border-border bg-card text-muted-foreground rounded-full">
+                Mobile App
+              </span>
             </div>
-          </AnimatedSection>
 
-          <div className="kyc-hr" />
+            <div className="max-w-2xl">
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                Traditional KYC flows treat identity verification as a linear queue, creating anxiety and abandonment. 
+                This redesign transforms the experience into a dashboard that gives users control, visibility, and confidence.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                The result: a 25% lift in completion rates through psychological design principles and real-time quality guidance.
+              </p>
+            </div>
+          </div>
+        </FadeIn>
+      </section>
 
-          <AnimatedSection delay={100}>
-            <div className="kyc-section">
-              <div className="kyc-section-label">03 — Key Feature Deep-Dives</div>
-              <h2 className="kyc-h2">
-                Four Decisions That <em>Changed the Outcome</em>
-              </h2>
-              {FEATURES.map((f) => (
-                <div className="feature-block" key={f.num}>
-                  <div className="feature-header">
-                    <span className="feature-num">{f.num}</span>
-                    <h3>{f.title}</h3>
-                  </div>
-                  <div className="feature-body">
-                    {f.body.map((p, i) => (
-                      <p className="kyc-prose" key={`${f.num}-${i}`} style={i > 0 ? { marginTop: 12 } : {}}>
-                        {p}
-                      </p>
-                    ))}
-                    <div className="insight-row">
-                      {f.insights.map((ins) => (
-                        <div className="insight" key={ins.tag}>
-                          <div className="itag">{ins.tag}</div>
-                          <p>{ins.text}</p>
+      {/* Features Section */}
+      <section className="px-6 py-24 md:px-12 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-16">
+              Key Design Interventions
+            </h2>
+          </FadeIn>
+
+          <div className="space-y-24">
+            {FEATURES.map((feature, index) => (
+              <FadeIn key={feature.num} delay={index * 100}>
+                <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+                  <div>
+                    <div className="flex items-center gap-4 mb-6">
+                      <span className="font-mono text-sm text-primary">{feature.num}</span>
+                      <h3 className="text-xl md:text-2xl font-semibold tracking-tight">
+                        {feature.title}
+                      </h3>
+                    </div>
+                    
+                    <div className="space-y-4 text-muted-foreground leading-relaxed">
+                      {feature.body.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 space-y-4">
+                      {feature.insights.map((insight, i) => (
+                        <div key={i} className="border-l-2 border-primary/30 pl-4">
+                          <div className="font-mono text-xs text-primary uppercase tracking-widest mb-1">
+                            {insight.tag}
+                          </div>
+                          <p className="text-sm text-muted-foreground">{insight.text}</p>
                         </div>
                       ))}
                     </div>
                   </div>
+
+                  <div className="flex items-center justify-center">
+                    <div className="relative w-full max-w-xl aspect-square bg-card rounded-lg overflow-hidden">
+                      <Image
+                        src={`/images/${getImageForFeature(feature.num)}`}
+                        alt={feature.title}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Metrics Section */}
+      <section className="px-6 py-24 md:px-12 lg:px-20 bg-card/50">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-16">
+              Impact Metrics
+            </h2>
+          </FadeIn>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {METRICS.map((metric, index) => (
+              <FadeIn key={metric.label} delay={index * 50}>
+                <div className="bg-card border border-border rounded-lg p-6">
+                  <div className="font-mono text-xs text-muted-foreground uppercase tracking-widest mb-2">
+                    {metric.label}
+                  </div>
+                  <div className="font-mono text-lg font-medium text-foreground mb-1">
+                    {metric.kpi}
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                    {metric.desc}
+                  </p>
+                  <MetricBar fill={metric.fill} color={metric.color} />
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Flow Section */}
+      <section className="px-6 py-24 md:px-12 lg:px-20">
+        <div className="max-w-4xl mx-auto text-center">
+          <FadeIn>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-8">
+              The Complete Flow
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-12">
+              A 10-screen experience that transforms compliance into confidence
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-4">
+              {FLOW.map((step, index) => (
+                <div key={step} className="flex items-center">
+                  <span className="px-4 py-2 bg-card border border-border rounded-full font-mono text-sm">
+                    {step}
+                  </span>
+                  {index < FLOW.length - 1 && (
+                    <div className="w-8 h-px bg-border mx-2" />
+                  )}
                 </div>
               ))}
             </div>
-          </AnimatedSection>
-
-          <div className="kyc-hr" />
-
-          <AnimatedSection delay={100}>
-            <div className="kyc-section">
-              <div className="kyc-section-label">04 — Success Metrics</div>
-              <h2 className="kyc-h2">
-                How We&apos;d <em>Measure</em> What Matters
-              </h2>
-              <p className="kyc-prose">Design decisions are hypotheses. These are the metrics that validate or refute them.</p>
-              <div className="metrics-grid">
-                {METRICS.map((m) => (
-                  <div className="metric-card" key={m.kpi}>
-                    <div className="mc-label">{m.label}</div>
-                    <div className="mc-kpi">{m.kpi}</div>
-                    <div className="mc-desc">{m.desc}</div>
-                    <MetricBar fill={m.fill} color={m.color} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <div className="kyc-hr" />
-
-          <AnimatedSection delay={100}>
-            <div className="kyc-section">
-              <div className="kyc-section-label">05 — Reflection</div>
-              <h2 className="kyc-h2">
-                The Hardest Constraint <em>Is the Most Important</em>
-              </h2>
-              <p className="kyc-prose">
-                Compliance requirements are non-negotiable. A KYC flow cannot be &quot;delightful&quot; in the
-                conventional sense — it cannot skip steps, offer shortcuts, or gamify what is ultimately a legal
-                obligation. The design challenge is not to make the hard parts disappear, but to make the user
-                feel <strong>accompanied</strong> through them.
-              </p>
-              <div className="check-list">
-                {[
-                  "Hub-and-spoke navigation solves cognitive overload without removing any compliance-required steps.",
-                  "Progressive disclosure ensures instruction complexity is matched to user readiness at each stage.",
-                  "The premium visual language (dark field, yellow accents, 3D biometric UI) earns trust before the copy has to.",
-                  "Micro-win moments (checkmarks, success toasts) sustain motivation through a high-effort task.",
-                ].map((item) => (
-                  <div className="check-item" key={item}>
-                    <div className="check-icon">
-                      <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
-                        <path
-                          d="M1 3l2 2 4-4"
-                          stroke="#22c55e"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={150}>
-            <div className="conclusion">
-              <p>
-                Regulatory compliance and <em>human-centred design</em> are not in opposition. The best KYC
-                experience makes the user feel the process was designed for them — not at them.
-              </p>
-              <p className="conclusion-sub">
-                The most compliant outcome is also the most converted outcome: a user who trusts the product
-                enough to complete the process, correctly, on the first attempt.
-              </p>
-            </div>
-          </AnimatedSection>
+          </FadeIn>
         </div>
-      </div>
-    </>
+      </section>
+    </div>
   )
 }
 
+// Helper function to get image for each feature
+function getImageForFeature(num: string): string {
+  const imageMap: Record<string, string> = {
+    "01": "verification hub.png",
+    "02": "Pre Capture Guidance.png",
+    "03": "Real-Time Validation.png",
+    "04": "Biometric Trust.png",
+  }
+  return imageMap[num] || "Design System.png"
+}

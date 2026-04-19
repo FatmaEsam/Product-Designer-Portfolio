@@ -8,7 +8,7 @@ export function Footer() {
         
         <div className="flex items-center gap-6">
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/fatma-mourad-6074a93b0"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-muted-foreground transition-opacity hover:opacity-60"
@@ -17,7 +17,7 @@ export function Footer() {
             LinkedIn
           </a>
           <a
-            href="mailto:fatma@example.com"
+            href="mailto:fatmaesam263@gmail.com"
             className="text-sm text-muted-foreground transition-opacity hover:opacity-60"
             data-cursor-text="Send Email"
           >
