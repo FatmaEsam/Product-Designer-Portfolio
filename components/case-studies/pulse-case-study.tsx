@@ -85,6 +85,111 @@ const FEATURES = [
       },
     ],
   },
+  {
+    num: "05",
+    title: "Handling the Cold Start (The Day-1 Problem)",
+    body: [
+      "The Problem: Predictive models fail when there is no history. Showing \"2.1x pace\" on Day 1 is misleading.",
+      "The Solution: Three-Phase Baseline Ramp",
+      "To maintain trust, the system transitions through three states of data confidence:",
+      "Phase 1 (Days 1–7): Uses industry-average benchmarks (Seed Data). The UI labels insights as \"Estimated\" with a \"40% Profile Complete\" progress indicator.",
+      "Phase 2 (Days 8–30): A hybrid model blending the user's emerging patterns with benchmarks.",
+      "Phase 3 (Day 31+): Full personal baseline. The \"Pace\" becomes 100% personalized and high-confidence.",
+    ],
+    insights: [
+      {
+        tag: "Trust Management",
+        text: "Interview Note: \"I designed for uncertainty. A predictive tool that guesses without data loses user trust instantly. By labeling early insights as 'estimated,' we manage expectations while providing value from day one.\"",
+        color: "#f59e0b",
+      },
+    ],
+  },
+  {
+    num: "06",
+    title: "From Insight to Action (The Recovery Plan)",
+    body: [
+      "The Problem: Identifying an overspend creates anxiety; providing a solution creates control.",
+      "The Feature: The Contextual Nudge",
+      "When a category hits \"Amber\" or \"Red,\" the Deep Dive screen now surfaces a Recovery Plan card:",
+      "Actionable Logic: Instead of just saying \"You'll overshoot by $150,\" the app calculates: \"To finish the month on track, keep Dining spend under $12/day for the next 14 days.\"",
+      "The \"Scenario\" Toggle: A simple \"What if?\" tool that allows users to see how cutting back in one \"Want\" category (e.g., Travel) can offset an overspend in another (e.g., Dining).",
+    ],
+    insights: [
+      {
+        tag: "Behavioral Economics",
+        text: "Transforming anxiety into agency by providing concrete, actionable recovery paths rather than just highlighting problems.",
+        color: "#22c55e",
+      },
+    ],
+  },
+  {
+    num: "07",
+    title: "Inclusive & Ethical Design",
+    body: [
+      "Accessibility (WCAG 2.1 AA):",
+      "Redundant Encoding: Urgency is never communicated by color alone. Each state uses a unique combination of Color + Icon (Shield vs. Exclamation) + Text Label.",
+      "Motion Semantics: For color-blind users, the Orb's tempo communicates status. Safe = Slow/Fluid; Danger = Fast/Staccato.",
+      "Financial Wellbeing:",
+      "The Anxiety Ceiling: The Orb's pulse rate has a physical \"cap.\" It speeds up to alert, but never reaches a \"frantic\" speed that could trigger a panic response for users with financial anxiety.",
+      "Calm Mode: A toggle in settings that replaces all motion with static high-contrast rings for a more \"analytical\" rather than \"emotional\" experience.",
+    ],
+    insights: [
+      {
+        tag: "Ethical Design",
+        text: "Designing for financial anxiety means recognizing that not all users want emotional engagement with their money — some need calm, analytical tools.",
+        color: "#60a5fa",
+      },
+      {
+        tag: "Inclusive UX",
+        text: "Accessibility isn't just compliance — it's better design. Redundant encoding ensures the interface works for everyone, regardless of ability.",
+        color: "#f59e0b",
+      },
+    ],
+  },
+  {
+    num: "08",
+    title: "Technical & Data Integrity",
+    body: [
+      "The \"One-Time\" Exception:",
+      "I added a \"Exclude from Baseline\" toggle for transactions. If a user pays for a one-time emergency (e.g., a $500 dental bill), they can flag it so it doesn't permanently distort their \"Needs\" baseline for the next 90 days.",
+      "Data Freshness:",
+      "Sync Transparency: Since bank APIs have latency, the UI includes a \"Last synced 15m ago\" timestamp.",
+      "Confidence Threshold: Pace alerts only trigger when the categorization engine is >85% confident. If confidence is low, the UI asks: \"Is this Dining?\"—turning a data problem into a micro-interaction that trains the model.",
+    ],
+    insights: [
+      {
+        tag: "Data Quality",
+        text: "Poor categorization breaks the entire predictive model. By making confidence thresholds visible and actionable, we turn potential errors into learning opportunities.",
+        color: "#ef4444",
+      },
+      {
+        tag: "User Agency",
+        text: "Giving users control over what data affects their baseline acknowledges that life isn't always predictable — emergencies happen.",
+        color: "#60a5fa",
+      },
+    ],
+  },
+  {
+    num: "09",
+    title: "The Missing Loop (Month-End Recap)",
+    body: [
+      "The journey doesn't end on Day 30. The Month-End Recap is the primary retention driver:",
+      "The \"Victory\" Narrative: \"You were on pace to spend $300 over budget, but you corrected on Day 18. You finished the month $15 under budget. Well done.\"",
+      "Behavioral Reward: This closes the loop between the mid-month \"Anxiety\" and the end-month \"Success,\" proving the product's value.",
+    ],
+    insights: [
+      {
+        tag: "Retention Design",
+        text: "Most PFM apps focus on mid-month alerts but forget the crucial feedback loop. Celebrating wins reinforces the behavior we want to encourage.",
+        color: "#22c55e",
+      },
+      {
+        tag: "Narrative Arc",
+        text: "Financial management isn't just about numbers — it's about the story of progress. The Month-End Recap provides the satisfying conclusion to that story.",
+        color: "#f59e0b",
+      },
+    ],
+  },
 ] as const
 
 const METRICS = [
