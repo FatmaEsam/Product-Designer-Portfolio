@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fatma Mourad is a fintech product designer turning complex financial data into clear, confident decisions.">
+    <meta name="theme-color" content="#050505">
+    <title>Fatma Mourad - Product Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+      (function () {
+        var storedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", storedTheme ? storedTheme === "dark" : prefersDark);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-label" aria-hidden="true">
+      <span class="cursor-label__icon">&nearr;</span>
+      <span class="cursor-label__text"></span>
+    </div>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary navigation">
+        <a class="brand" href="index.html" data-cursor-text="Home">
+          Fatma Mourad
+        </a>
+
+        <div class="nav-actions">
+          <a href="#work" data-cursor-text="View Work">Work</a>
+          <a href="about.html" data-cursor-text="About">About</a>
+          <a href="#archive" data-cursor-text="Archive">Archive</a>
+          <a href="assets/Fatma Mourad.pdf" download data-cursor-text="Download PDF">Resume</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true" data-cursor-text="Toggle Theme">
+            <span class="theme-toggle__track" aria-hidden="true">
+              <span class="theme-toggle__thumb"></span>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-pad" aria-labelledby="hero-title">
+        <div class="hero__layout">
+          <div class="hero__inner reveal">
+            <p class="eyebrow">Digital Product Designer</p>
+            <h1 id="hero-title">Hi, I'm Fatma.</h1>
+            <p class="hero__subtitle">
+              I love to
+              <span class="rotating-word" data-rotating-word aria-live="polite" aria-atomic="true">solve</span>
+            </p>
+            <a class="hero__cta" href="#work" data-cursor-text="View Work">View My Work</a>
+          </div>
+
+          <div class="hero__visual reveal" aria-hidden="true">
+            <svg class="flow-lines" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="flow-line flow-line--one" d="M39 326C93 248 151 235 211 286C278 343 325 345 383 292C429 250 460 205 492 132" />
+              <path class="flow-line flow-line--two" d="M28 207C95 138 168 120 247 169C315 211 372 199 421 135C442 108 462 82 489 60" />
+              <path class="flow-line flow-line--three" d="M84 431C121 363 174 331 244 351C315 371 369 352 407 294C438 247 464 222 500 206" />
+              <path class="flow-line flow-line--four" d="M55 104C112 91 158 101 193 133C240 175 288 179 336 145C376 117 416 111 466 127" />
+              <path class="flow-line flow-line--five" d="M145 474C154 414 187 376 245 360C306 343 345 306 362 249C378 194 407 159 454 144" />
+              <circle class="flow-point flow-point--one" cx="211" cy="286" r="3" />
+              <circle class="flow-point flow-point--two" cx="383" cy="292" r="3" />
+              <circle class="flow-point flow-point--three" cx="247" cy="169" r="3" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects section-pad" id="work" aria-labelledby="projects-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Work</p>
+
+          <aside class="experience" aria-labelledby="experience-title">
+            <div class="experience__heading">
+              <h2 id="experience-title">Experience</h2>
+            </div>
+
+            <div class="experience__content">
+              <div class="experience__meta">
+                <h3>UI/UX Design Intern</h3>
+                <p>Petrocortex</p>
+                <div class="experience__date">
+                  <time datetime="2026-05">May 2026</time>
+                  <span aria-hidden="true">-</span>
+                  <time datetime="2026-06">June 2026</time>
+                </div>
+              </div>
+
+              <ul>
+                <li>Designed high-fidelity screens and user flows for the Omnilor platform.</li>
+                <li>Collaborated closely with the team lead and cross-functional teammates through meetings, feedback sessions, and design reviews.</li>
+                <li>Created interactive prototypes to validate user journeys and communicate design solutions.</li>
+                <li>Built and maintained a scalable design system using reusable components and design variables.</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="section-heading__row">
+            <h2 id="projects-title">Projects</h2>
+            <div class="carousel-controls" aria-label="Project carousel controls">
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous project" data-cursor-text="Previous">
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next project" data-cursor-text="Next">
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-carousel reveal" tabindex="0" aria-label="Featured projects" data-carousel>
+          <article class="project-card">
+            <a href="assets/omnilor-prototype.mp4" aria-label="View Omnilor Safety project video" data-cursor-text="View Case Study" data-video-modal-trigger>
+              <figure class="project-card__media">
+                <img src="assets/omnilor-safety.png" alt="Enterprise workflow optimization dashboard screens" loading="lazy">
+              </figure>
+              <div class="project-card__body">
+                <div>
+                  <p class="project-card__category">Enterprise Dashboard</p>
+                  <h3>Omnilor Safety</h3>
+                </div>
+                <p>Designed internal enterprise safety management screens for the Omnilor platform, focusing on usability, administrative workflows, and operational efficiency.</p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>Figma</li>
+                  <li>UX</li>
+                  <li>Design System</li>
+                  <li>Enterprise UI</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+          <article class="project-card">
+            <a href="https://www.behance.net/gallery/248893959/Orbit-Trading-Dashboard" target="_blank" rel="noopener noreferrer" aria-label="View Trading Dashboard project" data-cursor-text="View Project">
+              <figure class="project-card__media">
+                <img src="assets/trading-dashboard.png" alt="Dark trading dashboard with portfolio analytics and market widgets" loading="lazy">
+              </figure>
+              <div class="project-card__body">
+                <div>
+                  <p class="project-card__category">UI/UX Case Study</p>
+                  <h3>Orbit</h3>
+                </div>
+                <p>A modern trading dashboard designed for professional traders with portfolio analytics, market overview, watchlists, and real-time insights.</p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>Figma</li>
+                  <li>UI Design</li>
+                  <li>Dashboard Design</li>
+                  <li>UX Research</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a href="https://www.behance.net/gallery/246029687/Contextual-Spending-Insights" target="_blank" rel="noopener noreferrer" aria-label="View Contextual Spending Insights case study" data-cursor-text="View Case Study">
+              <figure class="project-card__media">
+                <img src="assets/orb-spending.gif" alt="Animated preview for Contextual Spending Insights" loading="lazy">
+              </figure>
+              <div class="project-card__body">
+                <div>
+                  <p class="project-card__category">Fintech Case Study</p>
+                  <h3>Contextual Spending Insights</h3>
+                </div>
+                <p>Personal finance insights that transform spending behavior into clear, contextual guidance.</p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>Figma</li>
+                  <li>UX Research</li>
+                  <li>Fintech UX</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a href="https://www.behance.net/gallery/245889691/KYC-Onboarding" target="_blank" rel="noopener noreferrer" aria-label="View KYC Onboarding case study" data-cursor-text="View Case Study">
+              <figure class="project-card__media">
+                <img src="assets/verification-hub.png" alt="KYC onboarding verification interface preview" loading="lazy">
+              </figure>
+              <div class="project-card__body">
+                <div>
+                  <p class="project-card__category">Trust Experience</p>
+                  <h3>KYC Onboarding</h3>
+                </div>
+                <p>A guided verification flow built to reduce anxiety and make compliance feel transparent.</p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>Figma</li>
+                  <li>UX Writing</li>
+                  <li>Product Design</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+
+          
+          
+        </div>
+      </section>
+
+      <section class="archive section-pad" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Past Explorations</p>
+          <h2 id="archive-title">Archive</h2>
+        </div>
+
+        <div class="archive-grid">
+          <a class="archive-item reveal" href="https://www.behance.net/gallery/241739493/Designing-Garlic-Website-App-Case-Study" target="_blank" rel="noopener noreferrer" data-cursor-text="View on Behance">
+            <img src="assets/garlic-img.png" alt="Garlic digital solution preview" loading="lazy">
+            <h3>Garlic - Digital Solution</h3>
+          </a>
+          <a class="archive-item reveal" href="https://www.behance.net/gallery/175196361/Ui-Design" target="_blank" rel="noopener noreferrer" data-cursor-text="View on Behance">
+            <img src="assets/educational-learning-platform-img.jpg" alt="Neuroscience learning platform preview" loading="lazy">
+            <h3>Neuroscience</h3>
+          </a>
+          <a class="archive-item reveal" href="https://www.behance.net/gallery/172704195/App_DAH" target="_blank" rel="noopener noreferrer" data-cursor-text="View on Behance">
+            <img src="assets/dah-img.jpg" alt="Doctor At Home app preview" loading="lazy">
+            <h3>Doctor At Home</h3>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-pad">
+      <p>&copy; 2026</p>
+      <div>
+        <a href="https://www.linkedin.com/in/fatma-mourad-6074a93b0" target="_blank" rel="noopener noreferrer" data-cursor-text="Open LinkedIn">LinkedIn</a>
+        <a href="mailto:fatmaesam263@gmail.com" data-cursor-text="Send Email">Email</a>
+      </div>
+    </footer>
+
+    <div class="video-modal" data-video-modal aria-hidden="true">
+      <div class="video-modal__backdrop" data-video-modal-close></div>
+      <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="Omnilor Safety case study video">
+        <button class="video-modal__close" type="button" aria-label="Close video" data-video-modal-close data-cursor-text="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <video class="video-modal__player" src="assets/omnilor-prototype.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

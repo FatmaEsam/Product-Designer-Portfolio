@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="About Fatma Mourad, Product Designer.">
+    <meta name="theme-color" content="#050505">
+    <title>About - Fatma Mourad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+      (function () {
+        var storedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", storedTheme ? storedTheme === "dark" : prefersDark);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-label" aria-hidden="true">
+      <span class="cursor-label__icon">&nearr;</span>
+      <span class="cursor-label__text"></span>
+    </div>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary navigation">
+        <a class="brand" href="index.html" data-cursor-text="Home">
+          Fatma Mourad
+        </a>
+
+        <div class="nav-actions">
+          <a href="index.html#work" data-cursor-text="View Work">Work</a>
+          <a href="about.html" aria-current="page" data-cursor-text="About">About</a>
+          <a href="index.html#archive" data-cursor-text="Archive">Archive</a>
+          <a href="assets/Fatma Mourad.pdf" download data-cursor-text="Download PDF">Resume</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true" data-cursor-text="Toggle Theme">
+            <span class="theme-toggle__track" aria-hidden="true">
+              <span class="theme-toggle__thumb"></span>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="about about-page section-pad" aria-labelledby="about-title">
+        <div class="about__grid">
+          <div class="about__copy reveal">
+            <p class="eyebrow">About</p>
+            <h1 id="about-title">About Me</h1>
+            <div class="about__body">
+              <p>Hi, I'm Fatma, a Product Designer based in Egypt.</p>
+              <p>I graduated with a Bachelor's degree in Science in 2024. Although my academic background is in science, I discovered my passion for digital products and design two years ago.</p>
+              <p>I first learned Front-End Development to understand how products are built, then transitioned into Product Design where I found the perfect combination of creativity, psychology, and problem solving.</p>
+              <p>I also completed a two-month Product Design internship that strengthened my UX thinking and collaborative workflow.</p>
+              <p>Today, I enjoy designing thoughtful digital experiences that are both beautiful and genuinely useful.</p>
+            </div>
+          </div>
+
+          <figure class="about__portrait reveal">
+            <img src="assets/profile.jpg" alt="Portrait of Fatma Mourad" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section class="beyond section-pad" aria-labelledby="beyond-title">
+        <div class="beyond__inner reveal">
+          <div class="beyond__heading">
+            <p class="eyebrow">Beyond Design</p>
+            <h2 id="beyond-title">Beyond Design</h2>
+          </div>
+
+          <div class="beyond__list">
+            <section class="personal-row" aria-labelledby="music-title">
+              <h3 id="music-title">Music</h3>
+              <div class="personal-row__content">
+                <p>I spend a lot of time listening to music.</p>
+                <p>
+                  <a href="https://music.youtube.com/watch?v=FGz_CqVcDy0&si=w3J8JkJzm421JnDv" target="_blank" rel="noopener noreferrer" data-cursor-text="Listen">Gorillaz</a>
+                  <span aria-hidden="true">/</span>
+                  <a href="https://music.youtube.com/watch?v=z4R5crZylQ0&si=T7UNK8SpS80cxv4S" target="_blank" rel="noopener noreferrer" data-cursor-text="Listen">Bob Dylan</a>
+                </p>
+              </div>
+            </section>
+
+            <section class="personal-row" aria-labelledby="quotes-title">
+              <h3 id="quotes-title">Favorite Quotes</h3>
+              <div class="personal-row__content quotes" lang="ar" dir="rtl">
+                <blockquote>
+                  <p>"إِنَّ كُلَّ تَأْخِيرٍ لِإِنْفَاذِ مِنْهَاجٍ تُجَدِّدُ بِهِ حَيَاتَكَ، وَتُصْلِحُ بِهِ أَعْمَالَكَ، لَا يَعْنِي إِلَّا إِطَالَةَ الْفَتْرَةِ الْكَئِيبَةِ الَّتِي تَبْغِي الْخَلَاصَ مِنْهَا، وَبَقَاءَكَ مَهْزُومًا أَمَامَ نَوَازِعِ الْهَوَى وَالتَّفْرِيطِ، بَلْ قَدْ يَكُونُ ذَلِكَ الطَّرِيقَ إِلَى انْحِدَارٍ أَشَدَّ، وَهُنَا الطَّامَّةُ."</p>
+                </blockquote>
+                <blockquote>
+                  <p>"مَا أَجْمَلَ أَنْ يُعِيدَ الْإِنْسَانُ تَنْظِيمَ نَفْسِهِ بَيْنَ الْحِينِ وَالْحِينِ، وَأَنْ يُرْسِلَ نَظَرَاتٍ نَاقِدَةً فِي جَوَانِبِهَا؛ لِيَتَعَرَّفَ عُيُوبَهَا وَآفَاتِهَا، وَأَنْ يَرْسُمَ السِّيَاسَاتِ الْقَصِيرَةَ الْمَدَى وَالطَّوِيلَةَ الْمَدَى، لِيَتَخَلَّصَ مِنَ الْهَنَاتِ الَّتِي تُزْرِي بِهِ."</p>
+                </blockquote>
+                <p class="quotes__caption">— محمد الغزالي، كتاب "جدد حياتك"</p>
+              </div>
+            </section>
+
+            <section class="personal-row personal-row--connect" aria-labelledby="connect-title">
+              <h3 id="connect-title">Connect</h3>
+              <div class="connect-links" aria-label="Contact links">
+                <a href="mailto:fatmaesam263@gmail.com" data-cursor-text="Send Email">Email</a>
+                <a href="https://www.linkedin.com/in/fatma-mourad-6074a93b0" target="_blank" rel="noopener noreferrer" data-cursor-text="Open LinkedIn">LinkedIn</a>
+                <a href="https://github.com/FatmaEsam" aria-label="GitHub link pending" target="_blank" rel="noopener noreferrer" data-cursor-text="Open Github">GitHub</a>
+                <a href="https://www.behance.net/fatmamourad263" target="_blank" rel="noopener noreferrer" data-cursor-text="Open Behance">Behance</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-pad">
+      <p>&copy; 2026</p>
+      <div>
+        <a href="https://www.linkedin.com/in/fatma-mourad-6074a93b0" target="_blank" rel="noopener noreferrer" data-cursor-text="Open LinkedIn">LinkedIn</a>
+        <a href="mailto:fatmaesam263@gmail.com" data-cursor-text="Send Email">Email</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
